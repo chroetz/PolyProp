@@ -35,12 +35,24 @@ if (stringr::str_detect(systemLabel, "^L96D(\\d+)$")) {
   d <- as.integer(stringr::str_sub(systemLabel, start=5))
   estimateLyapunov <- estimate_lyapunov_L96_64bit
 } else {
-  d <- 3
   estimateLyapunov <- switch(
     systemLabel,
     L63 = estimate_lyapunov_L63_64bit,
     TCSA = estimate_lyapunov_TCSA_64bit,
+    ROSS = estimate_lyapunov_ROSS_64bit,
+    CHEN = estimate_lyapunov_CHEN_64bit,
+    LU = estimate_lyapunov_LU_64bit,
+    HALV = estimate_lyapunov_HALV_64bit,
+    AIZ = estimate_lyapunov_AIZ_64bit,
+    HROSS = estimate_lyapunov_HROSS_64bit,
+    HCHEN = estimate_lyapunov_HCHEN_64bit,
     stop("Unknown systemLabel ", systemLabel)
+  )
+  d <- switch(
+    systemLabel,
+    HROSS = 4,
+    HCHEN = 4,
+    3
   )
 }
 lyapunovEstimates <- replicate(nReps, {

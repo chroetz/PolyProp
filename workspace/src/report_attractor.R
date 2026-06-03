@@ -52,6 +52,9 @@ pltData <-
 plt <-
   pltData |>
   ggplot(aes(x = .data$state2D[, 1], y = .data$state2D[, 2])) +
-  geom_path() + coord_fixed(ratio = 1) + ggtitle(systemLabel) + xlab(NULL) + ylab(NULL)
+  geom_path() + coord_fixed(ratio = 1) + 
+  ggtitle(systemLabel) +
+  xlab(NULL) + ylab(NULL) +
+  theme(plot.background  = element_rect(fill = "transparent", colour = NA))
 
-saveGgplotAsPdf(plt, file.path(plotDirPath, sprintf("%s_attractor.pdf", systemLabel)), width=4, heigh=4)
+saveGgplotAsPdf(plt, file.path(plotDirPath, sprintf("%s_attractor.pdf", systemLabel)), width=4, heigh=4, bg = "transparent")

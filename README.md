@@ -105,6 +105,8 @@ Rscript run_forecast_main_slow.R c 1:100
 Rscript run_forecast_TCSA_extra.R c 1:100
 Rscript run_forecast_L63_extra.R c 1:100
 Rscript run_forecast_noisy.R c 1:100
+Rscript run_forecast_main_L96_dsd c 1:100
+Rscript run_forecast_main_L96_sdd c 1:100
 # Wait until all jobs are finished!
 # Calculate Valid Prediction Times
 Rscript run_solverError_evaluate.R c
@@ -148,6 +150,34 @@ Rscript run_errorStats.R c
 # Wait until all jobs are finished!
 # Create Plots and LaTeX Tables (requires LaTeX installation)
 Rscript run_report_xy.R c
+```
+
+Additional experiments with additional systems:
+
+```bash
+cd workspace/src # workspace/src
+# Generate Ground-Truth Trajectories
+Rscript run_truth_additional.R c 
+# Wait until all jobs are finished!
+Rscript run_truth_32bit_additional.R c 
+# Wait until all jobs are finished!
+# Estimate Largest Lyapunov Exponents
+Rscript run_lyapunov_additional.R c
+# Measure ODE-Solver Errors
+Rscript run_solverError_additional.R c 1:100
+# Run Forecasts and Produce Forecast-Error Time Series
+Rscript run_forecast_main_additional_dsd.R c 1:100
+Rscript run_forecast_main_additional_sdd.R c 1:100
+# Wait until all jobs are finished!
+# Calculate Valid Prediction Times
+Rscript run_solverError_evaluate_additional.R c
+Rscript run_evaluate_additional.R c
+# Wait until all jobs are finished!
+# Calculate Statistics of Error Metrics (mean VPT)
+Rscript run_errorStats.R c
+# Wait until all jobs are finished!
+# Create Plots and LaTeX Tables (requires LaTeX installation)
+Rscript run_report_additional.R c
 ```
 
 ---

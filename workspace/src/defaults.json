@@ -112,6 +112,48 @@
         "testDuration": 50,
         "state0": "R> c(8.01, rep(8, 19))"
     },
+    "ROSS": {
+        "timeStep": "R> 2^(-7)",
+        "truthDuration": "R> 2^15",
+        "testDuration": 600,
+        "state0": [1, 1, 1]
+    },
+    "CHEN": {
+        "timeStep": "R> 2^(-12)",
+        "truthDuration": "R> 2^11",
+        "testDuration": 25,
+        "state0": [-0.1, 0.5, -0.6]
+    },
+    "LU": {
+        "timeStep": "R> 2^(-12)",
+        "truthDuration": "R> 2^11",
+        "testDuration": 35,
+        "state0": [0.1, 0.1, 0.1]
+    },
+    "HALV": {
+        "timeStep": "R> 2^(-10)",
+        "truthDuration": "R> 2^13",
+        "testDuration": 60,
+        "state0": [-5, 0, 0]
+    },
+    "AIZ": {
+        "timeStep": "R> 2^(-9)",
+        "truthDuration": "R> 2^14",
+        "testDuration": 400,
+        "state0": [0.1, 0, 0]
+    },
+    "HROSS": {
+        "timeStep": "R> 2^(-8)",
+        "truthDuration": "R> 2^15",
+        "testDuration": 350,
+        "state0": [-10, -6, 0, 10]
+    },
+    "HCHEN": {
+        "timeStep": "R> 2^(-12)",
+        "truthDuration": "R> 2^11",
+        "testDuration": 100,
+        "state0": [1, 1, 1, 1]
+    },
     "forecast": {
         "nObs": "2^(3:15)",
         "nSteps": "2^(0:7)"

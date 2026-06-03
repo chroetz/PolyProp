@@ -4,6 +4,7 @@
 #include <vector>
 #include <cmath>
 #include <stdexcept>
+#include <numeric>
 
 /// ------------------------------------------------------------
 /// 1) LORENZ63 VARIATIONAL SYSTEM
@@ -160,6 +161,290 @@ inline void lorenz96_variational(const std::vector<T>& state, std::vector<T>& ds
     }
 }
 
+
+
+/// ------------------------------------------------------------
+/// 4) ROESSLER VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void rossler_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(0.2);
+    const T b = T(0.2);
+    const T c = T(5.7);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = -y - z;
+    const T dy = x + a * y;
+    const T dz = b + z * (x - c);
+
+    const T J00 =  T(0);  const T J01 = -T(1);  const T J02 = -T(1);
+    const T J10 =  T(1);  const T J11 =  a;     const T J12 =  T(0);
+    const T J20 =  z;     const T J21 =  T(0);  const T J22 =  x - c;
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 5) CHEN VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void chen_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(35.0);
+    const T b = T(3.0);
+    const T c = T(28.0);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = a * (y - x);
+    const T dy = (c - a) * x - x * z + c * y;
+    const T dz = x * y - b * z;
+
+    const T J00 = -a;          const T J01 = a;   const T J02 = T(0);
+    const T J10 = (c - a) - z;  const T J11 = c;   const T J12 = -x;
+    const T J20 = y;           const T J21 = x;   const T J22 = -b;
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 6) LUE VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void lu_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(36.0);
+    const T b = T(3.0);
+    const T c = T(20.0);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = a * (y - x);
+    const T dy = -x * z + c * y;
+    const T dz = x * y - b * z;
+
+    const T J00 = -a;   const T J01 = a;   const T J02 = T(0);
+    const T J10 = -z;   const T J11 = c;   const T J12 = -x;
+    const T J20 = y;    const T J21 = x;   const T J22 = -b;
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 7) HALVORSEN VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void halvorsen_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(1.4);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = -a * x - T(4.0) * y - T(4.0) * z - y * y;
+    const T dy = -a * y - T(4.0) * z - T(4.0) * x - z * z;
+    const T dz = -a * z - T(4.0) * x - T(4.0) * y - x * x;
+
+    const T J00 = -a;                    const T J01 = -T(4.0) - T(2.0) * y;  const T J02 = -T(4.0);
+    const T J10 = -T(4.0);               const T J11 = -a;                    const T J12 = -T(4.0) - T(2.0) * z;
+    const T J20 = -T(4.0) - T(2.0) * x;  const T J21 = -T(4.0);               const T J22 = -a;
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 8) AIZAWA VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void aizawa_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(0.95);
+    const T b = T(0.7);
+    const T c = T(0.6);
+    const T d = T(3.5);
+    const T e = T(0.25);
+    const T f = T(0.1);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = (z - b) * x - d * y;
+    const T dy = d * x + (z - b) * y;
+    const T dz = c + a * z - (z * z * z) / T(3.0)
+                 - (x * x + y * y) * (T(1.0) + e * z) + f * z * (x * x * x);
+
+    const T J00 = z - b;                                 const T J01 = -d;       const T J02 = x;
+    const T J10 = d;                                     const T J11 = z - b;    const T J12 = y;
+    const T J20 = -T(2.0) * x * (T(1.0) + e * z) + T(3.0) * f * z * x * x;
+    const T J21 = -T(2.0) * y * (T(1.0) + e * z);
+    const T J22 = a - z * z - (x * x + y * y) * e + f * (x * x * x);
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 9) NOSE-HOOVER VARIATIONAL SYSTEM
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, dx, dy, dz ].
+template <typename T>
+inline void nosehoover_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(1.0);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+
+    const T dx = y;
+    const T dy = -x + y * z;
+    const T dz = a - y * y;
+
+    const T J00 = T(0);   const T J01 = T(1);          const T J02 = T(0);
+    const T J10 = -T(1);  const T J11 = z;             const T J12 = y;
+    const T J20 = T(0);   const T J21 = -T(2.0) * y;   const T J22 = T(0);
+
+    const T dxp = state[3];
+    const T dyp = state[4];
+    const T dzp = state[5];
+
+    dstate[0] = dx;
+    dstate[1] = dy;
+    dstate[2] = dz;
+    dstate[3] = J00 * dxp + J01 * dyp + J02 * dzp;
+    dstate[4] = J10 * dxp + J11 * dyp + J12 * dzp;
+    dstate[5] = J20 * dxp + J21 * dyp + J22 * dzp;
+}
+
+/// ------------------------------------------------------------
+/// 10) HYPERCHAOTIC ROESSLER VARIATIONAL SYSTEM (4D)
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, w, dx, dy, dz, dw ].
+template <typename T>
+inline void hrossler_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(0.25);
+    const T b = T(3.0);
+    const T c = T(0.5);
+    const T d = T(0.05);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+    const T w = state[3];
+
+    dstate[0] = -y - z;
+    dstate[1] = x + a * y + w;
+    dstate[2] = b + x * z;
+    dstate[3] = -c * z + d * w;
+
+    // Jacobian rows (partial wrt x, y, z, w)
+    const T J[4][4] = {
+        {  T(0), -T(1), -T(1),  T(0) },
+        {  T(1),  a,     T(0),  T(1) },
+        {  z,     T(0),  x,     T(0) },
+        {  T(0),  T(0), -c,     d    }
+    };
+
+    const T* p = &state[4];
+    for (size_t i = 0; i < 4; ++i)
+        dstate[4 + i] = J[i][0] * p[0] + J[i][1] * p[1] + J[i][2] * p[2] + J[i][3] * p[3];
+}
+
+/// ------------------------------------------------------------
+/// 11) HYPERCHAOTIC CHEN VARIATIONAL SYSTEM (4D)
+/// ------------------------------------------------------------
+
+/// state = [ x, y, z, w, dx, dy, dz, dw ].
+template <typename T>
+inline void hchen_variational(const std::vector<T>& state, std::vector<T>& dstate) {
+    const T a = T(35.0);
+    const T b = T(3.0);
+    const T c = T(12.0);
+    const T d = T(7.0);
+    const T r = T(0.5);
+
+    const T x = state[0];
+    const T y = state[1];
+    const T z = state[2];
+    const T w = state[3];
+
+    dstate[0] = a * (y - x);
+    dstate[1] = d * x - x * z + c * y - w;
+    dstate[2] = x * y - b * z;
+    dstate[3] = x * z + r * w;
+
+    // Jacobian rows (partial wrt x, y, z, w)
+    const T J[4][4] = {
+        { -a,      a,     T(0),  T(0) },
+        {  d - z,  c,    -x,    -T(1) },
+        {  y,      x,    -b,     T(0) },
+        {  z,      T(0),  x,     r    }
+    };
+
+    const T* p = &state[4];
+    for (size_t i = 0; i < 4; ++i)
+        dstate[4 + i] = J[i][0] * p[0] + J[i][1] * p[1] + J[i][2] * p[2] + J[i][3] * p[3];
+}
 
 
 

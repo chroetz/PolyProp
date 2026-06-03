@@ -126,7 +126,7 @@ saveGgplotAsPdf <- function(plt, outFilePath, width, height, ...) {
     filename = outFilePath,
     plot = plt,
     width = width,
-    heigh = height,
+    height = height,
     device = cairo_pdf,
     family = "Helvetica",
     ...

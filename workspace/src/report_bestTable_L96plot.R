@@ -35,22 +35,6 @@ solverError <-
   }) |>
   bind_rows()
 
-bestResults <-
-  errorStats |>
-  filter(system == "L63",  nSteps != 1, testMode == "sequential") |> # exclude estimation at the solver time step for L63 as this is polynomial of degree 8, so that polynomial propagator regression might have an unfair advantage in this case
-  summarise(
-    deg = nDegs[which.max(mean)],
-    step = nSteps[which.max(mean)],
-    .by = c(system, systemPrecision, dataPrecision, testMode, methodPrecision, normalization, nObs)
-  ) |>
-  left_join(
-    errorStats, join_by(system, systemPrecision, dataPrecision, testMode, methodPrecision, normalization, nObs, deg == nDegs, step == nSteps)
-  ) |>
-  mutate(meanRound = round(mean)) |>
-  filter(mean >= max(ci95Lower), .by = c(systemPrecision, dataPrecision, methodPrecision)) |>
-  filter(nObs == min(nObs), .by = c(systemPrecision, dataPrecision, methodPrecision)) |>
-  arrange(mean)
-
 solverVptL96 <-
   solverError |>
   filter(startsWith(system, "L96"))
@@ -95,12 +79,14 @@ bbestLong <-
 
 plt <- bbestLong |>
   ggplot(aes(x = dimension, y = vpt, fill = method)) +
-  geom_bar(stat = "identity", position = position_dodge(width = 0.8), width = 0.7) +
+  geom_bar(stat = "identity", colour = "black", linewidth = 0.3,
+           position = position_dodge(width = 0.8), width = 0.7) +
   geom_errorbar(
     aes(ymin = ci95Lower, ymax = ci95Upper),
     position = position_dodge(width = 0.8),
     width = 0.2
   ) +
+  scale_fill_manual(values = c("#0072B2", "#E69F00")) +  # Okabe–Ito blue / orange
   facet_wrap(vars(precision)) +
   labs(
     y = "Valid Prediction Time [Lyapunov times]",
